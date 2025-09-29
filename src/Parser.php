@@ -51,10 +51,7 @@ class Parser
                     break;
             }
 
-            $part = strpbrk($string, '{}');
-            if (count($parents) > 0) {
-                $part = strpbrk($string, '{|}');
-            }
+            $part = (count($parents) > 0) ? strpbrk($string, '{|}') : strpbrk($string, '{}');
         }
 
         $current->setContent($string);
